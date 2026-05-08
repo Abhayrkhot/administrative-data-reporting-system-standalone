@@ -24,6 +24,9 @@ Vite will print a local URL (typically `http://localhost:5173`).
 npm run build
 ```
 
+## Live demo
+- `https://administrative-data-reporting-syste.vercel.app/`
+
 ## How to deploy
 This project is deployment-ready because it loads CSVs from `public/data` via `fetch("/data/...")`.
 
