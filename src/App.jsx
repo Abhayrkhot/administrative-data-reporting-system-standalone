@@ -36,7 +36,14 @@ import {
 } from './utils/reportUtils.js'
 import { downloadCsv, downloadExcelReport } from './utils/downloadUtils.js'
 
-const COLORS = ['#22c55e', '#d4a017', '#f0b04e', '#ff5b7d', '#45d483', '#9ca3af']
+const COLORS = ['#2fbf9d', '#1f8a72', '#d4a373', '#c23b4b', '#14804a', '#6b7280']
+const TICK = { fill: 'rgba(20,26,24,.65)', fontSize: 11 }
+const TOOLTIP = {
+  background: 'rgba(245,247,246,.97)',
+  border: '1px solid rgba(20,26,24,.14)',
+  borderRadius: 10,
+  color: '#141a18',
+}
 
 export default function App() {
   const [loading, setLoading] = useState(true)
@@ -267,21 +274,15 @@ export default function App() {
 
                 <section className="grid charts">
               <ChartCard title="Attendance by Program" subtitle="Attended vs total (top programs).">
-                <ResponsiveContainer width="100%" height={260}>
-                  <BarChart data={charts.attendanceByProgram}>
-                    <CartesianGrid stroke="rgba(255,255,255,.08)" vertical={false} />
-                    <XAxis dataKey="program" tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }} />
-                    <YAxis tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }} />
-                    <Tooltip
-                      contentStyle={{
-                        background: 'rgba(9,15,27,.92)',
-                        border: '1px solid rgba(255,255,255,.12)',
-                        borderRadius: 12,
-                      }}
-                    />
+                <ResponsiveContainer width="100%" height={300}>
+                  <BarChart data={charts.attendanceByProgram} layout="vertical" margin={{ top: 4, right: 24, left: 8, bottom: 4 }}>
+                    <CartesianGrid stroke="rgba(20,26,24,.10)" horizontal={false} />
+                    <XAxis type="number" tick={TICK} />
+                    <YAxis type="category" dataKey="program" tick={TICK} width={140} />
+                    <Tooltip contentStyle={TOOLTIP} />
                     <Legend />
-                    <Bar dataKey="total" name="Registrations" fill="#6aa7ff" radius={[8, 8, 0, 0]} />
-                    <Bar dataKey="attended" name="Attended" fill="#7ee2c3" radius={[8, 8, 0, 0]} />
+                    <Bar dataKey="total" name="Registrations" fill="#2fbf9d" radius={[0, 6, 6, 0]} />
+                    <Bar dataKey="attended" name="Attended" fill="#1f8a72" radius={[0, 6, 6, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -289,13 +290,7 @@ export default function App() {
               <ChartCard title="Attendance Status Breakdown" subtitle="Standardized statuses.">
                 <ResponsiveContainer width="100%" height={260}>
                   <PieChart>
-                    <Tooltip
-                      contentStyle={{
-                        background: 'rgba(9,15,27,.92)',
-                        border: '1px solid rgba(255,255,255,.12)',
-                        borderRadius: 12,
-                      }}
-                    />
+                    <Tooltip contentStyle={TOOLTIP} />
                     <Legend />
                     <Pie
                       data={charts.statusBreakdown}
@@ -315,64 +310,38 @@ export default function App() {
 
               <ChartCard title="Registrations by Department" subtitle="Top departments by volume.">
                 <ResponsiveContainer width="100%" height={260}>
-                  <BarChart data={charts.regsByDept} layout="vertical" margin={{ left: 20 }}>
-                    <CartesianGrid stroke="rgba(255,255,255,.08)" horizontal={false} />
-                    <XAxis type="number" tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }} />
-                    <YAxis
-                      type="category"
-                      dataKey="department"
-                      tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }}
-                      width={120}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        background: 'rgba(9,15,27,.92)',
-                        border: '1px solid rgba(255,255,255,.12)',
-                        borderRadius: 12,
-                      }}
-                    />
-                    <Bar dataKey="count" name="Registrations" fill="#6aa7ff" radius={[0, 8, 8, 0]} />
+                  <BarChart data={charts.regsByDept} layout="vertical" margin={{ top: 4, right: 16, left: 8, bottom: 4 }}>
+                    <CartesianGrid stroke="rgba(20,26,24,.10)" horizontal={false} />
+                    <XAxis type="number" tick={TICK} />
+                    <YAxis type="category" dataKey="department" tick={TICK} width={130} />
+                    <Tooltip contentStyle={TOOLTIP} />
+                    <Bar dataKey="count" name="Registrations" fill="#2fbf9d" radius={[0, 6, 6, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
 
               <ChartCard title="Follow Ups by Program Type" subtitle="Operational follow-up workload.">
                 <ResponsiveContainer width="100%" height={260}>
-                  <BarChart data={charts.followUpsByType}>
-                    <CartesianGrid stroke="rgba(255,255,255,.08)" vertical={false} />
-                    <XAxis
-                      dataKey="program_type"
-                      tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }}
-                    />
-                    <YAxis tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }} />
-                    <Tooltip
-                      contentStyle={{
-                        background: 'rgba(9,15,27,.92)',
-                        border: '1px solid rgba(255,255,255,.12)',
-                        borderRadius: 12,
-                      }}
-                    />
+                  <BarChart data={charts.followUpsByType} margin={{ top: 4, right: 16, left: 0, bottom: 8 }}>
+                    <CartesianGrid stroke="rgba(20,26,24,.10)" vertical={false} />
+                    <XAxis dataKey="program_type" tick={TICK} />
+                    <YAxis tick={TICK} />
+                    <Tooltip contentStyle={TOOLTIP} />
                     <Legend />
-                    <Bar dataKey="follow_ups" name="Follow ups" fill="#ffcc66" radius={[8, 8, 0, 0]} />
-                    <Bar dataKey="total" name="Total" fill="#7ee2c3" radius={[8, 8, 0, 0]} />
+                    <Bar dataKey="follow_ups" name="Follow ups" fill="#c23b4b" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="total" name="Total" fill="#d4a373" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
 
               <ChartCard title="Registrations Over Time" subtitle="Monthly trend line for reporting.">
                 <ResponsiveContainer width="100%" height={260}>
-                  <LineChart data={charts.regsOverTime}>
-                    <CartesianGrid stroke="rgba(255,255,255,.08)" vertical={false} />
-                    <XAxis dataKey="month" tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }} />
-                    <YAxis tick={{ fill: 'rgba(231,238,252,.75)', fontSize: 11 }} />
-                    <Tooltip
-                      contentStyle={{
-                        background: 'rgba(9,15,27,.92)',
-                        border: '1px solid rgba(255,255,255,.12)',
-                        borderRadius: 12,
-                      }}
-                    />
-                    <Line type="monotone" dataKey="count" stroke="#6aa7ff" strokeWidth={2} dot={false} />
+                  <LineChart data={charts.regsOverTime} margin={{ top: 4, right: 16, left: 0, bottom: 8 }}>
+                    <CartesianGrid stroke="rgba(20,26,24,.10)" vertical={false} />
+                    <XAxis dataKey="month" tick={TICK} interval="preserveStartEnd" />
+                    <YAxis tick={TICK} />
+                    <Tooltip contentStyle={TOOLTIP} />
+                    <Line type="monotone" dataKey="count" stroke="#2fbf9d" strokeWidth={2.5} dot={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </ChartCard>
